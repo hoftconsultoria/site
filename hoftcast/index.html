@@ -1734,8 +1734,16 @@ addEventListener('load',function(){Document.prototype.getElementById=gi;Document
       .catch(() => { video.src = src; });
   }
   // carrega o vídeo só quando a casa estiver perto da tela
-  new IntersectionObserver((es,o)=>{ if(es.some(e=>e.isIntersecting)){ carregar(); o.disconnect(); } },{rootMargin:'4000px 0px'}).observe(secao);
-  video.addEventListener('loadedmetadata', () => { duracao = video.duration; });
+  // e, por garantia, carrega de qualquer jeito na primeira rolagem ou depois de 3 s (se o observador não disparar, a casa ficava parada)
+  let pedido = false;
+  const iniciar = () => { if (pedido) return; pedido = true; carregar(); };
+  new IntersectionObserver((es,o)=>{ if(es.some(e=>e.isIntersecting)){ iniciar(); o.disconnect(); } },{rootMargin:'4000px 0px'}).observe(secao);
+  addEventListener('scroll', iniciar, {once:true, passive:true}); setTimeout(iniciar, 3000);
+  video.addEventListener('loadedmetadata', () => {
+    duracao = video.duration;
+    // Safari e iPhone só desenham o quadro novo depois que o vídeo tocou uma vez: toca e pausa na hora, sem som
+    const pr = video.play(); if (pr && pr.then) pr.then(() => video.pause()).catch(() => {});
+  });
   video.addEventListener('error', () => {
     if (++fonte < fontes.length) { duracao = 0; tAtual = 0; carregar(); return; }
     modoReserva = true; duracao = 10; secao.classList.add('casa--reserva');
