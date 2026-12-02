@@ -16,6 +16,9 @@
 <link rel="canonical" href="https://www.hoft.com/no-radar/estao-os-herdeiros-preparados-para-administrar-as-fortunas-e/">
 <meta property="og:url" content="https://www.hoft.com/no-radar/estao-os-herdeiros-preparados-para-administrar-as-fortunas-e/">
 <meta property="og:image" content="https://www.hoft.com/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <base href="/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1228,6 +1231,11 @@ html.locked body > *:not(#gate){visibility:hidden}
 /* abas do "o que fazemos": título da aba maior que o subtítulo */
 .svc_tab{font-size:clamp(19px,1.75vw,25px); padding:14px 24px}
 .svc_tab.is-active{padding-top:14px; padding-bottom:14px}
+/* abas do "como atuamos" sem pulos: aba ativa com a mesma altura das outras e painel com a altura do maior */
+.svc_sec .svc .svc_tab,.svc_sec .svc .svc_tab.is-active{padding:14px 24px; transition:background .2s,color .2s,border-color .2s}
+.svc_sec .svc .svc_tab.is-active{border:1.5px solid var(--c); border-bottom:0}
+/* celular: fotos da linha do tempo entram sem deslocar para os lados (a página não pode escorregar na horizontal) */
+@media (max-width:760px){.tl2_stack .tl2_card .tl2_photo,.tl2_stack .tl2_card:nth-child(even) .tl2_photo{transform:translateY(24px)}.tl2_stack .tl2_card.is-in .tl2_photo{transform:rotate(-3deg)}.tl2_stack .tl2_card:nth-child(even).is-in .tl2_photo{transform:rotate(3deg)}html,body{overflow-x:clip}}
 .svc_title2{font-size:clamp(20px,1.6vw,23px)}
 /* palestras: cor só na borda */
 .talk2{background:#fdf8ef; color:#00372d; border:2px solid var(--bg); box-shadow:0 10px 24px rgba(0,0,0,.12)}
@@ -1790,6 +1798,9 @@ document.querySelectorAll('.svc').forEach(box=>{
   const act=(i,focus)=>{t.forEach((b,j)=>{b.classList.toggle('is-active',j==i); b.setAttribute('aria-selected',j==i); b.tabIndex=j==i?0:-1}); p.forEach((x,j)=>{x.classList.toggle('is-active',j==i); x.hidden=j!=i}); if(focus) t[i].focus()};
   t.forEach((b,i)=>{b.addEventListener('click',()=>act(i)); b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();act((i+1)%t.length,1)} if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();act((i-1+t.length)%t.length,1)}})});
   act(0);
+  // todos os painéis com a altura do maior (no computador), para a página não pular ao trocar de aba
+  const alinhar=()=>{p.forEach(x=>x.style.minHeight=''); if(innerWidth<=700) return; let h=0; p.forEach(x=>{const o=x.hidden; x.hidden=false; h=Math.max(h,x.offsetHeight); x.hidden=o}); p.forEach(x=>x.style.minHeight=h+'px')};
+  alinhar(); addEventListener('resize',alinhar); addEventListener('load',alinhar);
 });
 // consultoria: movimentos (hover)
   document.querySelectorAll('.moves').forEach(box=>{
