@@ -1234,6 +1234,8 @@ html.locked body > *:not(#gate){visibility:hidden}
 /* abas do "como atuamos" sem pulos: aba ativa com a mesma altura das outras e painel com a altura do maior */
 .svc_sec .svc .svc_tab,.svc_sec .svc .svc_tab.is-active{padding:14px 24px; transition:background .2s,color .2s,border-color .2s}
 .svc_sec .svc .svc_tab.is-active{border:1.5px solid var(--c); border-bottom:0}
+.identidade_video--filme{display:block; background:#00372d; border:0}
+.identidade_video--filme video{display:block; width:100%; height:100%; object-fit:cover; background:#00372d}
 /* celular: fotos da linha do tempo entram sem deslocar para os lados (a página não pode escorregar na horizontal) */
 @media (max-width:760px){.tl2_stack .tl2_card .tl2_photo,.tl2_stack .tl2_card:nth-child(even) .tl2_photo{transform:translateY(24px)}.tl2_stack .tl2_card.is-in .tl2_photo{transform:rotate(-3deg)}.tl2_stack .tl2_card:nth-child(even).is-in .tl2_photo{transform:rotate(3deg)}html,body{overflow-x:clip}}
 .svc_title2{font-size:clamp(20px,1.6vw,23px)}
@@ -1463,10 +1465,11 @@ section#coracao .modelo_box .modelo_q{font-size:clamp(17px,1.35vw,21px); line-he
         <p class="text-color-soft">O nome höft carrega a nossa origem, a Bernhoeft Consultoria, e a transição que vivemos por dentro, a mesma que acompanhamos nas famílias.</p>
         <ul class="identidade_cores" aria-hidden="true"><li style="--c:var(--red)"></li><li style="--c:var(--yellow)"></li><li style="--c:var(--navy)"></li><li style="--c:var(--green)"></li></ul>
       </div>
-      <!-- vídeo da nova identidade: trocar o bloco abaixo pelo <iframe> do YouTube/Vimeo quando o vídeo estiver pronto -->
-      <figure class="identidade_video" aria-label="vídeo da nova identidade (em breve)">
-        <span class="identidade_play" aria-hidden="true"></span>
-        <figcaption>vídeo da nova identidade</figcaption>
+      <!-- vídeo da nova identidade (filme_logo.mp4 do Drive, reduzido para 720p); só baixa quando a pessoa aperta o play -->
+      <figure class="identidade_video identidade_video--filme">
+        <video controls playsinline preload="none" poster="assets/filme-marca-capa.jpg" aria-label="filme da nova identidade da höft">
+          <source src="assets/filme-marca-hoft.mp4" type="video/mp4">
+        </video>
       </figure>
     </div>
   </section>
