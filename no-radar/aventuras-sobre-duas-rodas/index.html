@@ -696,6 +696,10 @@ section .container-large > .recognition.recognition_wide::before{display:none}
 section .container-large > .recognition.recognition_wide h3{margin:0}
 section .container-large > .recognition.recognition_wide p{margin:0 !important}
 @media (max-width:760px){section .container-large > .recognition.recognition_wide{grid-template-columns:1fr}}
+section .container-large > .recognition.recognition_wide{grid-template-columns:minmax(160px,.3fr) minmax(0,1fr); align-items:start; gap:10px 48px; padding:28px 32px}
+section .container-large > .recognition.recognition_wide h3{grid-row:1 / span 2}
+section .container-large > .recognition.recognition_wide p{grid-column:2; font-size:16px !important; line-height:1.6}
+@media (max-width:760px){section .container-large > .recognition.recognition_wide{grid-template-columns:1fr}section .container-large > .recognition.recognition_wide h3{grid-row:auto}section .container-large > .recognition.recognition_wide p{grid-column:1}}
 .tl2_card .tl2_photo{position:relative; overflow:visible; aspect-ratio:auto; max-width:300px; margin-top:26px; background:#fff; padding:10px 10px 34px; border-radius:4px; box-shadow:0 16px 34px rgba(0,0,0,.28); transform:translateY(40px) rotate(-14deg) scale(.9); opacity:0; transition:transform .8s cubic-bezier(.2,.8,.2,1.2), opacity .6s}
 .tl2_card .tl2_photo img{aspect-ratio:4/3; height:auto; border-radius:2px}
 .tl2_card .tl2_photo::before{content:""; position:absolute; top:-12px; left:50%; width:84px; height:24px; transform:translateX(-50%) rotate(-3deg); background:rgba(252,240,218,.75); box-shadow:0 1px 2px rgba(0,0,0,.1)}
