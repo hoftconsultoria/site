@@ -952,9 +952,9 @@ footer .footer_logo{width:min(300px,60vw)}
 .edu2_text{display:grid; gap:4px; justify-items:start}
 .edu2_text .button{margin-top:18px}
 .edu2_tiles{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:clamp(36px,5vw,56px)}
-.edu2_tile{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; min-height:110px; padding:18px 20px; border-radius:18px; background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--c); color:var(--deep); text-decoration:none; font-size:clamp(17px,1.35vw,20px); line-height:1.2; font-weight:500; transition:background .25s, transform .25s}
+.edu2_tile{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; min-height:110px; padding:18px 20px; border-radius:18px; background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--c); color:var(--deep); text-decoration:none; font-size:clamp(17px,1.35vw,20px); line-height:1.2; font-weight:500; transition:background .25s, transform .25s}
 .edu2_tile:hover{background:var(--c); transform:translateY(-3px)}
-.edu2_go{transition:transform .25s}
+.edu2_go{align-self:flex-end; transition:transform .25s}
 .edu2_tile:hover .edu2_go{transform:translateX(4px)}
 @media (max-width:900px){.edu2_top{grid-template-columns:1fr}.edu2_tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.edu2_tiles{grid-template-columns:1fr}.edu2_tile{min-height:0}}
