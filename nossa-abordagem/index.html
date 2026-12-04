@@ -563,21 +563,20 @@ div#team.crew2 .crew2_card{margin-bottom:clamp(16px,2vw,24px)}
 .values.values6 li:last-child{grid-column:1/-1}
 .values.values8 li:last-child{grid-column:auto}
 /* bloco "o conceito que orienta nossa atuação" (nossa abordagem) */
-.conceito_top{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(28px,5vw,80px); align-items:end}
-.conceito_kicker{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--green); font-weight:500; margin:0 0 18px}
-.conceito_q{margin:0}
-.conceito_nao{display:block; margin-top:10px}
-.conceito_intro{font-size:clamp(17px,1.4vw,20px); line-height:1.5; margin:0}
-.conceito_cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:clamp(36px,5vw,56px)}
-.conceito_card{background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--c); border-radius:18px; padding:clamp(24px,2.6vw,34px)}
-.conceito_tag{display:inline-block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; color:var(--deep); background:color-mix(in srgb,var(--c) 22%,transparent); border-radius:999px; padding:5px 12px; margin-bottom:16px}
-.conceito_card h3{font-size:clamp(21px,1.8vw,26px); line-height:1.25; font-weight:500; margin:0 0 14px; color:var(--deep)}
-.conceito_card p{margin:0 0 12px; color:var(--ink-soft); line-height:1.6}
-.conceito_card p:last-child{margin-bottom:0}
-.conceito_fecho{margin-top:clamp(36px,5vw,56px); border-left:4px solid var(--green); padding:4px 0 4px clamp(20px,2.4vw,32px); max-width:880px}
-.conceito_fecho p{margin:0; font-size:clamp(18px,1.5vw,22px); line-height:1.5; color:var(--deep)}
-.conceito_fecho p + p{margin-top:12px}
-@media (max-width:860px){.conceito_top,.conceito_cards{grid-template-columns:1fr}}
+.conceito_grid{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr); gap:clamp(32px,6vw,96px); align-items:start}
+.conceito_top{position:sticky; top:110px}
+.conceito_kicker{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--green); font-weight:500; margin:0 0 16px}
+.conceito_q{margin:0; font-size:clamp(26px,2.5vw,36px); line-height:1.2}
+.conceito_nao{display:block; margin-top:8px}
+.conceito_intro{font-size:clamp(16px,1.2vw,18px); line-height:1.5; margin:18px 0 0; max-width:420px}
+.conceito_item{display:grid; grid-template-columns:150px minmax(0,1fr); gap:8px 28px; padding:24px 0; border-top:1px solid var(--line)}
+.conceito_item:first-child{border-top:0; padding-top:4px}
+.conceito_tag{align-self:start; justify-self:start; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; color:var(--deep); background:color-mix(in srgb,var(--c) 22%,transparent); border-radius:999px; padding:5px 11px; margin-top:4px; white-space:nowrap}
+.conceito_item h3{font-size:clamp(19px,1.5vw,22px); line-height:1.3; font-weight:500; margin:0 0 8px; color:var(--deep)}
+.conceito_item p{margin:0; color:var(--ink-soft); line-height:1.6}
+.conceito_fecho{margin-top:4px; border-left:3px solid var(--green); padding:2px 0 2px 22px}
+.conceito_fecho p{margin:0; font-size:clamp(17px,1.3vw,19px); line-height:1.55; color:var(--deep)}
+@media (max-width:860px){.conceito_grid{grid-template-columns:1fr} .conceito_top{position:static} .conceito_item{grid-template-columns:1fr}}
 .tl2_nota{margin:18px 0 0; font-size:12.5px; line-height:1.5; opacity:.75; text-transform:none}
 .values.values6 b{display:flex; align-items:center; gap:10px; font-weight:500; font-size:17.5px; line-height:1.3; color:var(--cream)}
 .v6_dot{flex:none; width:9px; height:9px; border-radius:50%; background:var(--c)}
@@ -1428,31 +1427,31 @@ section#coracao .modelo_box .modelo_q{font-size:clamp(17px,1.35vw,21px); line-he
     </div>
   </section>
 
-  <section class="padding-global padding-section-large is-sand conceito">
-    <div class="container-large">
+  <section class="padding-global padding-section-medium is-sand conceito">
+    <div class="container-large conceito_grid">
       <div class="conceito_top">
-        <div>
-          <p class="conceito_kicker">O conceito que orienta nossa atuação</p>
-          <h2 class="heading-style-h2 conceito_q">Ser uma empresa familiar é o mesmo que ser uma família empresária? <span class="text-serif conceito_nao" style="color:var(--green)">Para nós, não.</span></h2>
-        </div>
+        <p class="conceito_kicker">O conceito que orienta nossa atuação</p>
+        <h2 class="heading-style-h3 conceito_q">Ser uma empresa familiar é o mesmo que ser uma família empresária? <span class="text-serif conceito_nao" style="color:var(--green)">Para nós, não.</span></h2>
         <p class="conceito_intro text-color-soft">É nessa distinção que começa a se desenhar o desafio da continuidade.</p>
       </div>
-      <div class="conceito_cards">
-        <article class="conceito_card" style="--c:var(--navy)">
+      <div class="conceito_lado">
+        <div class="conceito_item" style="--c:var(--navy)">
           <span class="conceito_tag">empresa familiar</span>
-          <h3>Ser uma empresa familiar é pertencer a uma classificação.</h3>
-          <p>Partimos de um conceito amplamente aceito: uma empresa cujo controle societário pertence a uma ou mais famílias e na qual existe a perspectiva de transição de gerações.</p>
-        </article>
-        <article class="conceito_card" style="--c:var(--green)">
+          <div>
+            <h3>Ser uma empresa familiar é pertencer a uma classificação.</h3>
+            <p>Partimos de um conceito amplamente aceito: uma empresa cujo controle societário pertence a uma ou mais famílias e na qual existe a perspectiva de transição de gerações.</p>
+          </div>
+        </div>
+        <div class="conceito_item" style="--c:var(--green)">
           <span class="conceito_tag">família empresária</span>
-          <h3>Ser uma família empresária é uma decisão.</h3>
-          <p>A condição de empresa familiar não é, por si só, um passaporte para tornar-se uma família empresária.</p>
-          <p>Esse é um projeto que precisa ser construído, tendo como ponto de partida a história e os valores de origem. Nasce da decisão de cada membro da família de preparar a si mesmo e às próximas gerações para compreender os distintos papéis e as responsabilidades pelo futuro do patrimônio comum.</p>
-        </article>
-      </div>
-      <div class="conceito_fecho">
-        <p>Ser uma família empresária é se comprometer, de forma consciente e coletiva, e assumir o protagonismo na construção da continuidade.</p>
-        <p><span class="text-serif" style="color:var(--green)">É nessa jornada de desenvolvimento e transformação que atuamos.</span></p>
+          <div>
+            <h3>Ser uma família empresária é uma decisão.</h3>
+            <p>A condição de empresa familiar não é, por si só, um passaporte para tornar-se uma família empresária. Esse é um projeto que precisa ser construído, tendo como ponto de partida a história e os valores de origem. Nasce da decisão de cada membro da família de preparar a si mesmo e às próximas gerações para compreender os distintos papéis e as responsabilidades pelo futuro do patrimônio comum.</p>
+          </div>
+        </div>
+        <div class="conceito_fecho">
+          <p>Ser uma família empresária é se comprometer, de forma consciente e coletiva, e assumir o protagonismo na construção da continuidade. <span class="text-serif" style="color:var(--green)">É nessa jornada de desenvolvimento e transformação que atuamos.</span></p>
+        </div>
       </div>
     </div>
   </section>
