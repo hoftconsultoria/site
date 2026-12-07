@@ -94,6 +94,40 @@ a{color:inherit}
   .navbar_toggle{display:block}
   .navbar .button{display:none}
 }
+/* busca (lupa no menu) */
+.navbar_logo{margin-right:auto; order:0}
+.navbar_menu{order:1}
+.navbar_busca{order:2; margin-left:auto; display:grid; place-items:center; width:42px; height:42px; border-radius:999px; border:1px solid var(--line); background:none; color:var(--ink); cursor:pointer; transition:background .2s,border-color .2s}
+.navbar_busca:hover,.navbar_busca:focus-visible{background:color-mix(in srgb,var(--green) 10%,transparent); border-color:var(--green)}
+.navbar .button{order:3}
+.navbar_toggle{order:4}
+@media (max-width:980px){.navbar_inner{gap:8px} .navbar_busca{border-color:transparent}}
+.busca{position:fixed; inset:0; z-index:200; display:flex; justify-content:center; align-items:flex-start; padding:clamp(12px,8vh,96px) 16px 16px}
+.busca[hidden]{display:none}
+.busca_fundo{position:absolute; inset:0; background:rgba(0,40,32,.45); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px)}
+.busca_caixa{position:relative; width:min(760px,100%); max-height:100%; display:flex; flex-direction:column; background:var(--bg,#fcf8f0); color:var(--ink); border-radius:20px; box-shadow:0 24px 70px rgba(0,40,32,.3); overflow:hidden}
+.busca_topo{display:flex; align-items:center; gap:12px; padding:16px 18px 16px 22px; border-bottom:1px solid var(--line); color:var(--green)}
+.busca_campo{flex:1; min-width:0; border:0; outline:0; background:none; font:inherit; font-size:clamp(18px,2vw,21px); color:var(--ink); padding:6px 0; text-transform:none}
+.busca_campo::-webkit-search-cancel-button{display:none}
+.busca_campo::placeholder{color:var(--ink-soft); opacity:.7}
+.busca_fechar{border:1px solid var(--line); background:none; color:var(--ink-soft); border-radius:8px; font:inherit; font-size:12px; padding:5px 9px; cursor:pointer}
+.busca_corpo{overflow-y:auto; overscroll-behavior:contain; padding:8px 10px 14px}
+.busca_rotulo{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin:10px 12px 10px}
+.busca_chips{display:flex; flex-wrap:wrap; gap:8px; padding:0 12px 8px}
+.busca_chips button{border:1px solid var(--line); background:none; border-radius:999px; padding:7px 14px; font:inherit; font-size:14px; color:var(--ink); cursor:pointer}
+.busca_chips button:hover{border-color:var(--green); color:var(--green)}
+.busca_status{font-size:13px; color:var(--ink-soft); margin:8px 12px 6px; text-transform:none}
+.busca_status:empty{display:none}
+.busca_lista{list-style:none; margin:0; padding:0}
+.busca_lista a{display:block; text-decoration:none; color:inherit; padding:12px 12px 13px; border-radius:12px}
+.busca_lista a:hover,.busca_lista a.is-ativo{background:color-mix(in srgb,var(--green) 9%,transparent)}
+.busca_grupo{display:block; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--green); margin-bottom:3px}
+.busca_titulo{display:block; font-size:17px; font-weight:500; line-height:1.3; color:var(--deep)}
+.busca_trecho{margin:4px 0 0; font-size:14px; line-height:1.5; color:var(--ink-soft); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.busca_lista mark{background:color-mix(in srgb,var(--sun) 45%,transparent); color:inherit; border-radius:2px; padding:0 1px}
+.busca_mais{display:block; width:calc(100% - 24px); margin:6px 12px 0; padding:10px; border:1px solid var(--line); border-radius:10px; background:none; font:inherit; font-size:14px; color:var(--ink); cursor:pointer}
+@media (max-width:640px){.busca{padding:0} .busca_caixa{border-radius:0; height:100%; max-height:none}}
+html.busca-aberta{overflow:hidden}
 
 /* ===== HOME ===== */
 .home-hero{position:relative; overflow:hidden; min-height:min(86vh,800px); display:flex; align-items:flex-end; background:var(--deep)}
@@ -1404,9 +1438,25 @@ section#coracao .modelo_box .modelo_q{font-size:clamp(17px,1.35vw,21px); line-he
       <li><a class="navbar_link" data-nav="no-radar" href="no-radar">No radar</a></li>
       <li><a class="navbar_link" data-nav="hoftcast" href="hoftcast">höftcast</a></li>
     </ul>
+    <button class="navbar_busca" type="button" aria-label="Buscar no site" aria-haspopup="dialog" aria-controls="busca"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
     <a class="button is-primary" href="https://api.whatsapp.com/send?phone=5511996011855" target="_blank" rel="noopener">vamos conversar</a>
   </div></div>
 </header>
+<div class="busca" id="busca" role="dialog" aria-modal="true" aria-label="Buscar no site" hidden>
+  <div class="busca_fundo" data-fechar></div>
+  <div class="busca_caixa">
+    <div class="busca_topo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input class="busca_campo" id="buscaCampo" type="search" placeholder="Buscar em todo o site" autocomplete="off" spellcheck="false" aria-label="O que você procura?" aria-controls="buscaLista">
+      <button class="busca_fechar" type="button" data-fechar aria-label="Fechar busca">esc</button>
+    </div>
+    <div class="busca_corpo">
+      <div class="busca_sugestoes" id="buscaSugestoes"><p class="busca_rotulo">sugestões</p><div class="busca_chips"><button type="button">sucessão</button><button type="button">governança</button><button type="button">protocolo familiar</button><button type="button">acordo de sócios</button><button type="button">formação de sócios</button><button type="button">Revista Gerações</button><button type="button">höftcast</button></div></div>
+      <p class="busca_status" id="buscaStatus" aria-live="polite"></p>
+      <ol class="busca_lista" id="buscaLista"></ol>
+    </div>
+  </div>
+</div>
 
 <main>
 <!-- ===================== HOME ===================== -->
@@ -1950,6 +2000,106 @@ document.querySelectorAll('.svc').forEach(box=>{
   }
 
   route();
+})();
+</script>
+<script>
+/* busca do site: carrega o índice (busca.json) na primeira vez que a lupa é aberta */
+(()=>{
+  const box=document.getElementById('busca'); if(!box||!box.classList.contains('busca')) return;
+  const campo=document.getElementById('buscaCampo'), lista=document.getElementById('buscaLista'), status=document.getElementById('buscaStatus'), sug=document.getElementById('buscaSugestoes');
+  const fold=t=>(t||'').replace(/[^\x00-\x7f]/g,c=>{const b=c.normalize('NFD')[0]; return b.length===1?b:c}).toLowerCase();
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const VAZIAS=new Set('a o e de da do das dos em no na nos nas um uma para por com que se ao aos as os'.split(' '));
+  const termosDe=q=>{const t=[...new Set(q.split(/\s+/).filter(Boolean))], f=t.filter(x=>!VAZIAS.has(x)); return f.length?f:t;};
+  let dados=null, carregando=null, achados=[], mostrando=0, ativo=-1, ultimoFoco=null, t0;
+  function carregar(){
+    if(!carregando) carregando=fetch(new URL('busca.json',document.baseURI)).then(r=>r.json()).then(d=>{
+      dados=d.map(i=>Object.assign(i,{ft:fold(i.t),fx:fold(i.x),fg:fold(i.g)})); return dados;
+    }).catch(()=>{status.textContent='Não foi possível carregar a busca agora. Tente de novo em instantes.'; carregando=null;});
+    return carregando;
+  }
+  function abrir(){
+    ultimoFoco=document.activeElement; box.hidden=false; document.documentElement.classList.add('busca-aberta');
+    document.querySelector('.navbar_menu')?.classList.remove('is-open');
+    setTimeout(()=>campo.focus(),20); carregar().then(()=>{ if(campo.value.trim()) buscar(); });
+  }
+  function fechar(){ box.hidden=true; document.documentElement.classList.remove('busca-aberta'); ultimoFoco&&ultimoFoco.focus&&ultimoFoco.focus(); }
+  function trecho(i,termos){
+    const x=i.x, fx=i.fx; let p=-1;
+    for(const t of termos){ const k=fx.indexOf(t); if(k>=0&&(p<0||k<p)) p=k; }
+    if(p<0) return esc(x.slice(0,180))+(x.length>180?'…':'');
+    let a=Math.max(0,p-70); if(a>0){const sp=x.indexOf(' ',a); if(sp>0&&sp<p) a=sp+1;}
+    let b=Math.min(x.length,a+220); if(b<x.length){const sp=x.lastIndexOf(' ',b); if(sp>p) b=sp;}
+    return (a>0?'…':'')+marcar(x.slice(a,b),termos)+(b<x.length?'…':'');
+  }
+  function marcar(txt,termos){
+    const f=fold(txt), marcas=new Array(txt.length).fill(false);
+    for(const t of termos){ let k=f.indexOf(t); while(k>=0){ for(let j=k;j<k+t.length;j++) marcas[j]=true; k=f.indexOf(t,k+t.length); } }
+    let out='', dentro=false;
+    for(let j=0;j<txt.length;j++){ if(marcas[j]!==dentro){ out+=dentro?'</mark>':'<mark>'; dentro=marcas[j]; } out+=esc(txt[j]); }
+    return out+(dentro?'</mark>':'');
+  }
+  function link(i,termos){
+    if(i.u.startsWith('no-radar/')) return i.u;
+    const f=i.fx, t=termos[0], k=f.indexOf(t);
+    return (i.u||'./')+(k>=0?(i.u.includes('#')?'':'#')+':~:text='+encodeURIComponent(i.x.slice(k,k+t.length)):'');
+  }
+  function buscar(){
+    const q=fold(campo.value.trim()); sug.hidden=!!q; lista.innerHTML=''; ativo=-1;
+    if(!q){ status.textContent=''; return; }
+    if(!dados){ status.textContent='Carregando…'; return; }
+    const termos=termosDe(q), frase=q;
+    achados=[];
+    for(const i of dados){
+      let pts=0, ok=true;
+      for(const t of termos){
+        const nt=i.ft.includes(t), nx=i.fx.includes(t), ng=i.fg.includes(t);
+        if(!nt&&!nx&&!ng){ok=false;break;}
+        pts+=(nt?12:0)+(ng?4:0)+(nx?Math.min(6,i.fx.split(t).length-1):0);
+      }
+      if(!ok) continue;
+      if(termos.length>1&&(i.ft+' '+i.fx).includes(frase)) pts+=10;
+      if(!i.u.startsWith('no-radar/')) pts+=3;
+      achados.push([pts,i]);
+    }
+    achados.sort((a,b)=>b[0]-a[0]);
+    mostrando=0; status.textContent=achados.length?achados.length+(achados.length===1?' resultado':' resultados'):'Nenhum resultado para “'+campo.value.trim()+'”. Tente outra palavra.';
+    mais(termos);
+  }
+  function mais(termos){
+    lista.querySelector('.busca_mais')?.closest('li')?.remove();
+    const fim=Math.min(achados.length,mostrando+20);
+    let h='';
+    for(let n=mostrando;n<fim;n++){ const i=achados[n][1];
+      h+='<li><a href="'+esc(link(i,termos))+'"><span class="busca_grupo">'+esc(i.g)+'</span><span class="busca_titulo">'+marcar(i.t,termos)+'</span><p class="busca_trecho">'+trecho(i,termos)+'</p></a></li>'; }
+    if(fim<achados.length) h+='<li><button type="button" class="busca_mais">ver mais resultados</button></li>';
+    lista.insertAdjacentHTML('beforeend',h); mostrando=fim;
+  }
+  function mover(d){
+    const as=[...lista.querySelectorAll('a')]; if(!as.length) return;
+    ativo=Math.max(0,Math.min(as.length-1,ativo+d)); as.forEach((a,n)=>a.classList.toggle('is-ativo',n===ativo)); as[ativo].scrollIntoView({block:'nearest'});
+  }
+  document.querySelectorAll('.navbar_busca').forEach(b=>b.addEventListener('click',abrir));
+  // vindo de um resultado de serviço: abre o item certo da lista
+  addEventListener('load',()=>{ let alvo=null; try{ alvo=sessionStorage.getItem('buscaAlvo'); sessionStorage.removeItem('buscaAlvo'); }catch(_){}
+    if(!alvo) return; const n=[...document.querySelectorAll('.svc_panel:not([hidden]) .svc_name2')].find(x=>x.textContent.trim()===alvo.trim());
+    if(n){ const d=n.closest('details'); d.open=true; setTimeout(()=>d.scrollIntoView({block:'center',behavior:'smooth'}),250); } });
+  box.addEventListener('click',e=>{
+    if(e.target.closest('[data-fechar]')) return fechar();
+    const chip=e.target.closest('.busca_chips button'); if(chip){ campo.value=chip.textContent; campo.focus(); buscar(); return; }
+    if(e.target.closest('.busca_mais')) mais(termosDe(fold(campo.value.trim())));
+    const res=e.target.closest('.busca_lista a');
+    if(res){ try{ sessionStorage.setItem('buscaAlvo',res.querySelector('.busca_titulo').textContent); }catch(_){} fechar(); }
+  });
+  campo.addEventListener('input',()=>{clearTimeout(t0); t0=setTimeout(buscar,120);});
+  campo.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();mover(1);} else if(e.key==='ArrowUp'){e.preventDefault();mover(-1);}
+    else if(e.key==='Enter'){ const as=lista.querySelectorAll('a'); const a=as[ativo<0?0:ativo]; if(a){e.preventDefault(); a.click();} }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!box.hidden){ e.preventDefault(); fechar(); }
+    else if(box.hidden&&((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable))){ e.preventDefault(); abrir(); }
+  });
 })();
 </script>
 </body>
