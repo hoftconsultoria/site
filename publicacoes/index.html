@@ -1272,6 +1272,25 @@ section.quote-band.qb2 .quote-band_footer{margin-top:24px}
 @media (min-width:1000px){.wwd_moves .fronts{grid-template-columns:1fr 1fr}}
 @media (min-width:901px){#palestras-e-workshops .edu_items{columns:2; column-gap:32px} #palestras-e-workshops .edu_items li{break-inside:avoid}}
 .soon{min-height:60vh; display:grid; place-items:center; text-align:center}
+
+/* ===== aviso de cookies e política ===== */
+.cookies{position:fixed; left:16px; right:16px; bottom:16px; z-index:150; max-width:560px; margin-left:auto; background:var(--deep); color:var(--cream); border-radius:20px; padding:22px 24px; box-shadow:0 18px 48px rgba(0,55,45,.28); display:grid; gap:14px}
+.cookies[hidden]{display:none}
+.cookies h2{margin:0; font-size:17px; font-weight:500; color:var(--sun)}
+.cookies p{margin:0; font-size:14.5px; line-height:1.55; color:#e9e0cc}
+.cookies a{color:var(--sun)}
+.cookies_acoes{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+.cookies .button{padding:11px 20px; font-size:14px}
+.cookies .button.is-ghost{background:none; color:var(--cream); border-color:rgba(252,240,218,.45)}
+.cookies .button.is-ghost:hover{border-color:var(--cream)}
+@media (max-width:560px){.cookies{left:10px; right:10px; bottom:10px; padding:18px} .cookies_acoes .button{flex:1; justify-content:center}}
+.footer_legal_links{display:flex; gap:18px; flex-wrap:wrap}
+@media (max-width:700px){.footer_legal{flex-direction:column; gap:10px}}
+.footer_legal_links a,.footer_legal_links button{all:unset; cursor:pointer; color:inherit; text-decoration:underline; text-underline-offset:3px}
+.footer_legal_links a:hover,.footer_legal_links button:hover{color:var(--sun)}
+.politica{padding-bottom:clamp(72px,10vw,140px)}
+.politica .rd-body{margin-top:0}
+.politica_data{font-size:14px; color:var(--ink-soft); margin:0 0 28px}
 </style>
 
 <style>
@@ -1502,6 +1521,7 @@ section#coracao .modelo_box .modelo_q{font-size:clamp(17px,1.35vw,21px); line-he
 
 
 
+
 </main>
 
 <section class="is-green padding-global padding-section-medium" id="contato">
@@ -1525,10 +1545,15 @@ section#coracao .modelo_box .modelo_q{font-size:clamp(17px,1.35vw,21px); line-he
     </div>
     <svg class="footer_logo" viewBox="122 23 113 49" fill="currentColor" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="höft"><path d="M215.057 44.7437C214.28 44.7437 213.891 43.8037 214.44 43.2539L223.9 33.794C224.45 33.2442 225.39 33.6336 225.39 34.4111V38.0335C225.39 38.5155 225.781 38.9062 226.263 38.9062H233.899C234.381 38.9062 234.772 39.2969 234.772 39.7789V43.871C234.772 44.353 234.381 44.7437 233.899 44.7437H226.263C225.781 44.7437 225.39 45.1344 225.39 45.6164V59.0596C225.39 60.6811 225.645 62.0247 226.154 63.0903C226.71 64.1559 227.498 64.9203 228.517 65.3836C229.537 65.8006 230.486 66.0785 231.367 66.2175C232.085 66.3253 232.929 66.3913 233.899 66.4155C234.381 66.4275 234.772 66.8167 234.772 67.2987V71.3908C234.772 71.8728 234.38 72.2647 233.898 72.2542C229.012 72.1474 225.365 71.1313 222.958 69.2058C220.41 67.1673 219.136 63.7852 219.136 59.0596V45.6164C219.136 45.1344 218.745 44.7437 218.263 44.7437H215.057Z"/><path d="M204.555 44.4827C204.391 44.6497 204.167 44.7437 203.933 44.7437H202.917C202.435 44.7437 202.044 45.1344 202.044 45.6164V71.3908C202.044 71.8728 201.653 72.2635 201.171 72.2635H196.662C196.18 72.2635 195.79 71.8728 195.79 71.3908V44.7437L195.79 39.4275L195.79 38.9061C195.79 34.1805 197.388 30.451 200.585 27.7175C203.592 25.1026 207.378 23.7176 211.943 23.5625C212.425 23.5462 212.816 23.9386 212.816 24.4206V28.5127C212.816 28.9947 212.423 29.3833 211.941 29.4018C205.667 29.6416 202.376 32.5183 202.068 38.0316C202.041 38.5129 202.435 38.9061 202.917 38.9061H207.955C208.728 38.9061 209.119 39.8387 208.577 40.3906L204.555 44.4827Z"/><path d="M161.156 43.5531C164.314 40.2828 168.262 38.6476 172.999 38.6476C175.301 38.6476 177.444 39.0956 179.429 39.9916C181.459 40.8427 183.219 42.0299 184.708 43.5531C186.242 45.0762 187.438 46.8682 188.295 48.9289C189.152 50.9449 189.581 53.1176 189.581 55.4471C189.581 57.7767 189.152 59.9718 188.295 62.0326C187.483 64.0485 186.332 65.8181 184.843 67.3412C183.354 68.8644 181.595 70.0739 179.564 70.9699C177.534 71.8211 175.346 72.2467 172.999 72.2467C170.608 72.2467 168.397 71.8211 166.367 70.9699C164.382 70.0739 162.645 68.8644 161.156 67.3412C159.667 65.8181 158.494 64.0485 157.636 62.0326C156.824 59.9718 156.418 57.7767 156.418 55.4471C156.418 50.6985 157.997 46.7338 161.156 43.5531ZM172.999 44.2922C169.841 44.2922 167.292 45.3226 165.352 47.3834C163.457 49.4441 162.509 52.132 162.509 55.4471C162.509 58.7622 163.457 61.4502 165.352 63.5109C167.292 65.5717 169.841 66.602 172.999 66.602C176.203 66.602 178.752 65.5717 180.647 63.5109C182.542 61.4054 183.49 58.7174 183.49 55.4471C183.49 52.1768 182.542 49.5113 180.647 47.4506C178.752 45.345 176.203 44.2922 172.999 44.2922Z"/><path d="M162.518 27.5975C162.518 28.7195 162.901 29.6545 163.666 30.4026C164.431 31.1506 165.388 31.5246 166.535 31.5246C167.683 31.5246 168.639 31.1506 169.404 30.4026C170.17 29.6545 170.552 28.7195 170.552 27.5975C170.552 26.4754 170.17 25.5404 169.404 24.7923C168.639 24.0443 167.683 23.6703 166.535 23.6703C165.388 23.6703 164.431 24.0443 163.666 24.7923C162.901 25.5404 162.518 26.4754 162.518 27.5975Z"/><path d="M175.43 27.5975C175.43 28.7195 175.812 29.6545 176.577 30.4026C177.342 31.1506 178.299 31.5246 179.446 31.5246C180.594 31.5246 181.551 31.1506 182.316 30.4026C183.081 29.6545 183.463 28.7195 183.463 27.5975C183.463 26.4754 183.081 25.5404 182.316 24.7923C181.551 24.0443 180.594 23.6703 179.446 23.6703C178.299 23.6703 177.342 24.0443 176.577 24.7923C175.812 25.5404 175.43 26.4754 175.43 27.5975Z"/><path d="M127.766 23.6173C128.248 23.6173 128.639 24.008 128.639 24.49V38.0334C128.639 38.5154 129.03 38.9061 129.512 38.9061H134.546C139.689 38.9061 143.372 39.6706 145.596 41.1994C147.588 42.543 148.839 44.1645 149.348 46.0641C149.904 47.9172 150.182 50.3727 150.182 53.4305V71.3908C150.182 71.8728 149.792 72.2635 149.31 72.2635H144.94C144.458 72.2635 144.067 71.8728 144.067 71.3908V53.5C144.067 52.666 144.044 51.9711 143.997 51.4151C143.951 50.8129 143.789 50.0716 143.511 49.1913C143.233 48.2647 142.839 47.5234 142.329 46.9675C141.82 46.3652 141.079 45.8556 140.106 45.4386C139.133 44.9753 137.951 44.7437 136.561 44.7437H129.512C129.03 44.7437 128.639 45.1344 128.639 45.6164V71.3908C128.639 71.8728 128.248 72.2635 127.766 72.2635H123.396C122.914 72.2635 122.524 71.8728 122.524 71.3908V24.49C122.524 24.008 122.914 23.6173 123.396 23.6173H127.766Z"/></svg>
 
-    <div class="footer_legal"><span>höft · Bernhoeft &amp; Teixeira</span><span>rua Dr. Amâncio de Carvalho, 182, cj. 613 · Vila Mariana · São Paulo</span></div>
+    <div class="footer_legal"><span>höft · Bernhoeft &amp; Teixeira</span><span class="footer_legal_links"><a href="politica-de-cookies">política de cookies</a><button type="button" data-cookies-abrir>preferências de cookies</button></span><span>rua Dr. Amâncio de Carvalho, 182, cj. 613 · Vila Mariana · São Paulo</span></div>
   </div>
 </footer>
 
+<div class="cookies" id="avisoCookies" role="dialog" aria-live="polite" aria-labelledby="cookiesTitulo" hidden>
+  <h2 id="cookiesTitulo">este site usa cookies</h2>
+  <p>Usamos cookies para guardar as suas preferências. Alguns conteúdos, como os vídeos do YouTube, usam cookies próprios quando você dá play. Saiba mais na nossa <a href="politica-de-cookies">política de cookies</a>.</p>
+  <div class="cookies_acoes"><button type="button" class="button is-ghost" data-cookies="recusado">recusar</button><button type="button" class="button is-primary" data-cookies="aceito">aceitar</button></div>
+</div>
 <script>(function(){var D=function(){return document.createElement('div')},
 gi=Document.prototype.getElementById,gq=Document.prototype.querySelector,eq=Element.prototype.querySelector;
 Document.prototype.getElementById=function(i){return gi.call(this,i)||D()};
@@ -1537,8 +1562,22 @@ Element.prototype.querySelector=function(q){return eq.call(this,q)||D()};
 addEventListener('load',function(){Document.prototype.getElementById=gi;Document.prototype.querySelector=gq;Element.prototype.querySelector=eq;});})();</script>
 <script>
 (()=>{
+  // aviso de cookies: a escolha fica no próprio navegador (window.hoftCookies: 'aceito', 'recusado' ou null)
+  const CHAVE='hoft-cookies', aviso=document.getElementById('avisoCookies');
+  let escolha=null; try{escolha=localStorage.getItem(CHAVE)}catch(e){}
+  window.hoftCookies=escolha;
+  if(!escolha) aviso.hidden=false;
+  aviso.querySelectorAll('[data-cookies]').forEach(b=>b.addEventListener('click',()=>{
+    window.hoftCookies=b.dataset.cookies; try{localStorage.setItem(CHAVE,b.dataset.cookies)}catch(e){}
+    aviso.hidden=true; document.dispatchEvent(new CustomEvent('hoft:cookies',{detail:b.dataset.cookies}));
+  }));
+  document.querySelectorAll('[data-cookies-abrir]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault(); aviso.hidden=false; aviso.querySelector('[data-cookies="aceito"]').focus()}));
+})();
+</script>
+<script>
+(()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const built=['inicio','historia','abordagem','o-que-fazemos','publicacoes','no-radar','hoftcast','encontro'];
+  const built=['inicio','historia','abordagem','o-que-fazemos','publicacoes','no-radar','hoftcast','encontro','cookies'];
   const alias={consultoria:'o-que-fazemos',educacao:'o-que-fazemos'};
   // links antigos da página única (ex.: .../site#historia) levam para o endereço novo
   (()=>{const m=(location.hash||'').match(/^#(historia|abordagem|o-que-fazemos|publicacoes|no-radar|hoftcast|consultoria|educacao)(?:\/(.+))?$/); if(!m||(document.body.dataset.page||'inicio')!=='inicio') return;
